@@ -1,6 +1,6 @@
       <div id="mySidebar" class="col-auto bg-dark text-white offcanvas-lg offcanvas-start">
         <div class="p-4">
-          <a href="index.php" class="navbar-brand d-flex align-items-center">
+          <a href="<?= BASE_URL ?>" class="navbar-brand d-flex align-items-center">
               <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center"
                 style="width: 50px; height: 50px;">
                 <i class="bi bi-cup-hot text-white fs-4"></i>
@@ -12,7 +12,7 @@
            
           <ul class="mynav nav nav-pills flex-column">
             <li class="nav-item mb-3 mt-2">
-              <a href="<?= BASE_URL ?>index.php" class="text-decoration-none text-white">
+              <a href="<?= BASE_URL ?>" class="text-decoration-none text-white">
                 <i class="bi bi-house-fill me-2"></i>
                 Home
               </a>
