@@ -69,24 +69,6 @@ class OrderDetailController extends Controller {
         header("Location: " . BASE_URL . "orderdetailcontroller/index/" . urlencode($orderNum));
         exit;
     }
-
-    public function invoice($orderNum = null) {
-    if ($orderNum === null || $orderNum === '') {
-        exit;
-    }
-
-    $order = $this->model("ordermodel")->readById($orderNum);
-    if (!$order) {
-        exit;
-    }
-
-    $detailModel = $this->model("orderdetailmodel");
-
-    $this->view("invoice", [
-        "order"   => $order,
-        "details" => $detailModel->readByOrder($orderNum)
-    ]);
-}
 }
 
 ?>

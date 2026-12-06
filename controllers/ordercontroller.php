@@ -4,24 +4,26 @@ class OrderController extends Controller {
     private $orderModel;
     private $customerModel;
     private $staffModel;
+    private $detailModel;
  
     public function __construct() {
-        $this->orderModel = $this->model("ordermodel");
+        $this->orderModel    = $this->model("ordermodel");
         $this->customerModel = $this->model("customermodel");
-        $this->staffModel = $this->model("staffmodel");
+        $this->staffModel    = $this->model("staffmodel");
+        $this->detailModel   = $this->model("orderdetailmodel");
     }
  
     public function index() {
         $this->view("orders", [
-            "orders" => $this->orderModel->readAll(),
+            "orders"    => $this->orderModel->readAll(),
             "customers" => $this->customerModel->readAll(),
-            "staffs" => $this->staffModel->readAll()
+            "staffs"    => $this->staffModel->readAll()
         ]);
     }
  
     public function save() {
         $data = $_POST;
-        $orderNum = $this->orderModel->create($data);
+        $this->orderModel->create($data);
  
         $this->index();
     }
@@ -34,10 +36,10 @@ class OrderController extends Controller {
         }
  
         $this->view("orders", [
-            "aorder" => $order,
-            "orders" => $this->orderModel->readAll(),
+            "aorder"    => $order,
+            "orders"    => $this->orderModel->readAll(),
             "customers" => $this->customerModel->readAll(),
-            "staffs" => $this->staffModel->readAll()
+            "staffs"    => $this->staffModel->readAll()
         ]);
     }
  
@@ -57,6 +59,22 @@ class OrderController extends Controller {
  
         $this->orderModel->delete($id);
         $this->index();
+    }
+
+    public function invoice($orderNum = null) {
+        if ($orderNum === null || $orderNum === '') {
+            exit;
+        }
+
+        $order = $this->orderModel->readById($orderNum);
+        if (!$order) {
+            exit;
+        }
+
+        $this->view("invoice", [
+            "order"   => $order,
+            "details" => $this->detailModel->readByOrder($orderNum)
+        ]);
     }
 }
  
